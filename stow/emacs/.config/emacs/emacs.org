@@ -164,7 +164,7 @@ reloads it without restarting Emacs.
   (load-file (expand-file-name "emacs.el" user-emacs-directory)))
 (global-set-key (kbd "C-c r") #'dnl/reload-config)
 
-(global-set-key (kbd "C-x C-b") 'buffer-menu)
+(global-set-key (kbd "C-x C-b") #'ibuffer) ;;using this mostly for cleanup, check for fancy transient way
 
 (defun dnl/kill-line-backward ()
   "Kill from point to the beginning of the line, then re-indent."
