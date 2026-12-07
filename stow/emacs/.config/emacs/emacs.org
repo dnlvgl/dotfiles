@@ -896,6 +896,9 @@ Run =M-x ghostel-download-module= to download the native module
   ;; Name buffers after the terminal title (running command or cwd),
   ;; e.g. *ghostel: claude* instead of *ghostel*<4>.
   (ghostel-buffer-name-function #'ghostel-buffer-name-by-title)
+  ;; Plain-text program status ([working], [done], ...) instead of emoji,
+  ;; whose fallback font makes the mode-line taller than in other buffers.
+  (ghostel-status-mode-line-labels 'words)
   :bind
   ;; `ghostel' jumps to the existing terminal; `ghostel-new' always opens a new one.
   (("C-c t t" . ghostel)
