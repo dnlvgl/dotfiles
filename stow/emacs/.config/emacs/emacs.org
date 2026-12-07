@@ -492,6 +492,41 @@ flag.
   (setq insert-directory-program "/opt/homebrew/bin/gls"))
 #+end_src
 
+** IBuffer
+
+=C-x C-b= opens IBuffer, and =C-o= inside it opens the Casual menu. Sizes are
+shown in human-readable form (=ibuffer-human-readable-size=, Emacs 30+), and
+killing marked buffers doesn't ask for confirmation (=ibuffer-expert=), which
+makes bulk cleanup faster. Groups with no buffers are hidden.
+
+#+begin_src emacs-lisp
+(use-package ibuffer
+  :ensure nil
+  :config
+  (setq ibuffer-expert t
+        ibuffer-show-empty-filter-groups nil
+        ibuffer-human-readable-size t))
+#+end_src
+
+*** ibuffer-project
+
+Groups IBuffer by project root (via the built-in =project.el=) and sorts each
+group by the files' paths relative to the project root. Buffers that aren't in
+a project go into the default group at the bottom.
+
+#+begin_src emacs-lisp
+(defun dnl/ibuffer-group-by-project ()
+  "Group IBuffer by project and sort by project-relative path."
+  (setq ibuffer-filter-groups (ibuffer-project-generate-filter-groups))
+  (unless (eq ibuffer-sorting-mode 'project-file-relative)
+    (ibuffer-do-sort-by-project-file-relative)))
+
+(use-package ibuffer-project
+  :after ibuffer
+  :config
+  (add-hook 'ibuffer-hook #'dnl/ibuffer-group-by-project))
+#+end_src
+
 ** Project
 
 Built-in project management. Emacs binds =project-prefix-map= to =C-x p= by
