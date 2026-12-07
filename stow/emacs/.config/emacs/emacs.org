@@ -164,7 +164,7 @@ reloads it without restarting Emacs.
   (load-file (expand-file-name "emacs.el" user-emacs-directory)))
 (global-set-key (kbd "C-c r") #'dnl/reload-config)
 
-(global-set-key (kbd "C-x C-b") #'ibuffer) ;;using this mostly for cleanup, check for fancy transient way
+(global-set-key (kbd "C-x C-b") #'ibuffer) ;; C-o opens the Casual menu (see Casual below)
 
 (defun dnl/kill-line-backward ()
   "Kill from point to the beginning of the line, then re-indent."
@@ -212,6 +212,30 @@ discovering and remembering bindings.
   :diminish which-key-mode
   :config
   (setq which-key-idle-delay 1))
+#+end_src
+
+** Casual
+
+[[https://github.com/kickingvegas/casual][Casual]] adds Transient menus to built-in modes, so you don't have to
+remember every key. Following the upstream convention, =C-o= opens the menu
+for the current mode (Dired, IBuffer, Info, I-Search, Calc, Bookmarks, Org
+Agenda, re-builder). In those modes this replaces the default =C-o= binding.
+
+#+begin_src emacs-lisp
+(use-package casual
+  :init
+  (dolist (spec '((dired         casual-dired      dired-mode-map          casual-dired-tmenu)
+                  (ibuffer       casual-ibuffer    ibuffer-mode-map        casual-ibuffer-tmenu)
+                  (info          casual-info       Info-mode-map           casual-info-tmenu)
+                  (isearch       casual-isearch    isearch-mode-map        casual-isearch-tmenu)
+                  (calc          casual-calc       calc-mode-map           casual-calc-tmenu)
+                  (bookmark      casual-bookmarks  bookmark-bmenu-mode-map casual-bookmarks-tmenu)
+                  (org-agenda    casual-agenda     org-agenda-mode-map     casual-agenda-tmenu)
+                  (re-builder    casual-re-builder reb-mode-map            casual-re-builder-tmenu)))
+    (pcase-let ((`(,feature ,lib ,map ,cmd) spec))
+      (with-eval-after-load feature
+        (require lib)
+        (keymap-set (symbol-value map) "C-o" cmd)))))
 #+end_src
 
 * Completion & Minibuffer
